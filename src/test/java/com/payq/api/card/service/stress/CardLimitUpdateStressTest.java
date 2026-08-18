@@ -85,7 +85,7 @@ class CardLimitUpdateStressTest {
     // =========================================================================
     @Container
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15-alpine")
-            .withDatabaseName("opayque_stress_limit")
+            .withDatabaseName("payq_stress_limit")
             .withUsername("stress")
             .withPassword("stress");
 

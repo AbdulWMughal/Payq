@@ -15,7 +15,7 @@ Parameters:
     NoEcho: true
     Description: "Password for the RDS PostgreSQL database master user"
 Resources:
-  ElastiCacheSubnetGroupOpayqueredissubnet:
+  ElastiCacheSubnetGroupPayqredissubnet:
     UpdateReplacePolicy: "Delete"
     Type: "AWS::ElastiCache::SubnetGroup"
     DeletionPolicy: "Delete"
@@ -26,7 +26,7 @@ Resources:
       - Ref: "EC2SubnetGl"
       CacheSubnetGroupName: "payq-redis-subnet"
       Description: "Subnet group for Payq Redis cluster"
-  EC2KeyPairOpayqueec2key:
+  EC2KeyPairPayqec2key:
     UpdateReplacePolicy: "Delete"
     Type: "AWS::EC2::KeyPair"
     DeletionPolicy: "Delete"
@@ -61,7 +61,7 @@ Resources:
         HostnameType: "ip-name"
         EnableResourceNameDnsAAAARecord: false
       IamInstanceProfile:
-        Ref: "IAMInstanceProfileOpayqueec2ecrrole"
+        Ref: "IAMInstanceProfilePayqec2ecrrole"
       SubnetId:
         Ref: "EC2SubnetGl"
       SecurityGroupIds:
@@ -200,7 +200,7 @@ Resources:
       CidrBlock: "172.31.32.0/20"
       Ipv6Native: false
       Tags: []
-  IAMRoleOpayqueec2ecrrole:
+  IAMRolePayqec2ecrrole:
     UpdateReplacePolicy: "Delete"
     Type: "AWS::IAM::Role"
     DeletionPolicy: "Delete"
@@ -218,7 +218,7 @@ Resources:
           Effect: "Allow"
           Principal:
             Service: "ec2.amazonaws.com"
-  ECRRepositoryOpayqueapi:
+  ECRRepositoryPayqapi:
     UpdateReplacePolicy: "Delete"
     Type: "AWS::ECR::Repository"
     DeletionPolicy: "Delete"
@@ -337,7 +337,7 @@ Resources:
         - "GroupId"
       DBSecurityGroups: []
       MasterUsername: "abdul"
-      DBName: "opayque_db"
+      DBName: "payq_db"
       EnableIAMDatabaseAuthentication: false
       PubliclyAccessible: false
       BackupRetentionPeriod: 1
@@ -448,17 +448,17 @@ Resources:
       CidrBlock: "172.31.0.0/20"
       Ipv6Native: false
       Tags: []
-  IAMInstanceProfileOpayqueec2ecrrole:
+  IAMInstanceProfilePayqec2ecrrole:
     UpdateReplacePolicy: "Delete"
     Type: "AWS::IAM::InstanceProfile"
     DeletionPolicy: "Delete"
     Properties:
       Path: "/"
       Roles:
-      - Ref: "IAMRoleOpayqueec2ecrrole"
+      - Ref: "IAMRolePayqec2ecrrole"
       InstanceProfileName:
-        Ref: "IAMRoleOpayqueec2ecrrole"
-  IAMUserGithubactionsopayque:
+        Ref: "IAMRolePayqec2ecrrole"
+  IAMUserGithubactionspayq:
     UpdateReplacePolicy: "Delete"
     Type: "AWS::IAM::User"
     DeletionPolicy: "Delete"

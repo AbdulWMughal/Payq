@@ -1,6 +1,6 @@
 package com.payq.api.infrastructure.encryption;
 
-import com.payq.api.infrastructure.config.OpayqueSecurityProperties;
+import com.payq.api.infrastructure.config.PayqSecurityProperties;
 import jakarta.annotation.PostConstruct;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
@@ -58,7 +58,7 @@ public class AttributeEncryptor implements AttributeConverter<String, String> {
     private static final String SALT_PREFIX = "OPAYQUE_MIASMA_SALT"; // DO NOT CHANGE ONCE CARDS ARE GENERATED!
 
     // Inject the Properties POJO instead of @Value SpEL
-    private final OpayqueSecurityProperties securityProperties;
+    private final PayqSecurityProperties securityProperties;
 
     private final Map<Byte, SecretKey> keyStore = new ConcurrentHashMap<>();
     private SecretKey hashingKey;
@@ -69,7 +69,7 @@ public class AttributeEncryptor implements AttributeConverter<String, String> {
 
     /**
      * Post-construction lifecycle hook that validates security configuration and pre-computes
-     * all versioned AES keys from the injected {@link OpayqueSecurityProperties}.
+     * all versioned AES keys from the injected {@link PayqSecurityProperties}.
      * <p>
      * Fail-fast on missing or inconsistent properties prevents silent runtime crypto failures.
      */

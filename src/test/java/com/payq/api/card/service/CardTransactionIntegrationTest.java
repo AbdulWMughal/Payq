@@ -146,7 +146,7 @@ class CardTransactionIntegrationTest {
 
     // Configuration Injection
     @Value("${payq.card.bin:171103}")
-    private String opayqueBin;
+    private String payqBin;
 
     // Test Data
     private User goldenUser;
@@ -167,7 +167,7 @@ class CardTransactionIntegrationTest {
      *
      * <ul>
      *   <li><b>Dynamic PAN creation</b> – Constructs a 16‑digit PAN using the configured
-     *       {@code opayqueBin} and stores it in {@code rawPan} for later use.</li>
+     *       {@code payqBin} and stores it in {@code rawPan} for later use.</li>
      *
      *   <li><b>Infrastructure flush</b> – Clears Redis via
      *       {@code redisTemplate.getRequiredConnectionFactory().getConnection()
@@ -201,7 +201,7 @@ class CardTransactionIntegrationTest {
     void setup() {
         // 0. Initialize Dynamic Data
         // Construct a valid 16-digit PAN using the 171103 BIN
-        this.rawPan = opayqueBin + "0000001234";
+        this.rawPan = payqBin + "0000001234";
 
         // 1. FLUSH INFRASTRUCTURE (The "Clean Room")
         redisTemplate.getRequiredConnectionFactory().getConnection().serverCommands().flushAll();
@@ -390,7 +390,7 @@ class CardTransactionIntegrationTest {
         // Ensure Balance is ZERO (No funding ledger entry)
 
         // Issue Card for poor user using correct BIN
-        String poorPan = opayqueBin + "999999999999";
+        String poorPan = payqBin + "999999999999";
 
         virtualCardRepository.saveAndFlush(VirtualCard.builder()
                 .account(poorWallet)
@@ -447,7 +447,7 @@ class CardTransactionIntegrationTest {
     @DisplayName("3.1 Ghost Card: Non-existent PAN -> 401 Unauthorized")
     void shouldBlockGhostCard() throws Exception {
         // Construct a PAN that looks valid (starts with correct BIN) but wasn't issued
-        String ghostPan = opayqueBin + "9999999999";
+        String ghostPan = payqBin + "9999999999";
         String externalTxnId = UUID.randomUUID().toString();
 
         CardTransactionRequest request = new CardTransactionRequest(
@@ -519,7 +519,7 @@ class CardTransactionIntegrationTest {
     @DisplayName("3.3 Frozen Asset: Valid Credentials but FROZEN Status -> 403 Forbidden")
     void shouldBlockFrozenCard() throws Exception {
         // A. SETUP: Create a Frozen Card
-        String frozenPan = opayqueBin + "8888888888";
+        String frozenPan = payqBin + "8888888888";
 
         virtualCardRepository.saveAndFlush(VirtualCard.builder()
                 .account(goldenWallet) // Same wallet is fine

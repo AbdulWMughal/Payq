@@ -31,7 +31,7 @@ import org.springframework.context.annotation.Configuration;
 @Data
 @Configuration
 @ConfigurationProperties(prefix = "payq.card")
-public class OpayqueCardProperties {
+public class PayqCardProperties {
 
     /**
      * Issuer Identification Number (IIN) or BIN prefix assigned by the scheme for Payq

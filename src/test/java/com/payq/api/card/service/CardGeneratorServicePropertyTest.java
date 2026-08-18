@@ -3,7 +3,7 @@ package com.payq.api.card.service;
 import com.payq.api.card.model.CardSecrets;
 import com.payq.api.card.repository.VirtualCardRepository;
 import com.payq.api.card.util.LuhnAlgorithm;
-import com.payq.api.infrastructure.config.OpayqueCardProperties; // Import Added
+import com.payq.api.infrastructure.config.PayqCardProperties; // Import Added
 import com.payq.api.infrastructure.encryption.AttributeEncryptor;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Label;
@@ -68,9 +68,9 @@ class CardGeneratorServicePropertyTest {
      * uniqueness during the current property execution.
      *
      * @param bin    six-to-eight-digit BIN prefix that will be injected into
-     *               {@link OpayqueCardProperties#setBinPrefix(String)}.
+     *               {@link PayqCardProperties#setBinPrefix(String)}.
      * @param years  forward-looking expiry window injected into
-     *               {@link OpayqueCardProperties#setExpiryYears(int)}.
+     *               {@link PayqCardProperties#setExpiryYears(int)}.
      * @return fully configured service under test.
      */
     // FIX: Helper now wraps the POJO creation
@@ -79,7 +79,7 @@ class CardGeneratorServicePropertyTest {
         when(repository.existsByPanFingerprint(anyString())).thenReturn(false);
 
         // Create the Config POJO
-        OpayqueCardProperties props = new OpayqueCardProperties();
+        PayqCardProperties props = new PayqCardProperties();
         props.setBinPrefix(bin);
         props.setExpiryYears(years);
 
@@ -149,7 +149,7 @@ class CardGeneratorServicePropertyTest {
 
     /**
      * Property: The generated PAN must begin with the exact BIN prefix configured in
-     * {@link OpayqueCardProperties}.
+     * {@link PayqCardProperties}.
      *
      * @param bin random numeric BIN supplied by jqwik.
      */
@@ -306,7 +306,7 @@ class CardGeneratorServicePropertyTest {
 
         runWithStaticMock(() -> {
             // FIX: Use POJO for manual instantiation
-            OpayqueCardProperties props = new OpayqueCardProperties();
+            PayqCardProperties props = new PayqCardProperties();
             props.setBinPrefix("171103");
             props.setExpiryYears(3);
 
@@ -332,7 +332,7 @@ class CardGeneratorServicePropertyTest {
 
         runWithStaticMock(() -> {
             // FIX: Use POJO for manual instantiation
-            OpayqueCardProperties props = new OpayqueCardProperties();
+            PayqCardProperties props = new PayqCardProperties();
             props.setBinPrefix("171103");
             props.setExpiryYears(3);
 

@@ -1,6 +1,6 @@
 package com.payq.api.infrastructure.encryption;
 
-import com.payq.api.infrastructure.config.OpayqueSecurityProperties;
+import com.payq.api.infrastructure.config.PayqSecurityProperties;
 import net.jqwik.api.*;
 import net.jqwik.api.constraints.StringLength;
 import org.junit.jupiter.api.DisplayName;
@@ -52,7 +52,7 @@ class AttributeEncryptorPropertyTest {
    * Factory helper that bootstraps a cryptographically-ready {@link AttributeEncryptor} instance
    * for deterministic property-based testing across PCI-DSS and PSD2 RTS compliance scenarios.
    *
-   * <p>The method materialises an {@link OpayqueSecurityProperties} configuration that mirrors
+   * <p>The method materialises an {@link PayqSecurityProperties} configuration that mirrors
    * production key-management practices:
    *
    * <ul>
@@ -74,7 +74,7 @@ class AttributeEncryptorPropertyTest {
    */
   private AttributeEncryptor createEngine() {
         try {
-            OpayqueSecurityProperties props = new OpayqueSecurityProperties();
+            PayqSecurityProperties props = new PayqSecurityProperties();
             props.setActiveVersion(1);
             props.setHashingKey(HASH_KEY);
 
@@ -280,7 +280,7 @@ class AttributeEncryptorPropertyTest {
     @Test
     @DisplayName("11. Special Chars: Passwords with symbols derive correctly")
     void keyDerivationSpecialCharacters() throws Exception {
-        OpayqueSecurityProperties specialProps = new OpayqueSecurityProperties();
+        PayqSecurityProperties specialProps = new PayqSecurityProperties();
         specialProps.setKeys(Map.of(1, "S!gn@l_&_Noise_#_🔑"));
         specialProps.setActiveVersion(1);
         specialProps.setHashingKey("hash");
@@ -600,7 +600,7 @@ class AttributeEncryptorPropertyTest {
     @Test
     @DisplayName("29. Active Key Validation: Active Version must exist")
     void activeKeyValidation() throws Exception {
-        OpayqueSecurityProperties badProps = new OpayqueSecurityProperties();
+        PayqSecurityProperties badProps = new PayqSecurityProperties();
         badProps.setKeys(Map.of(1, KEY_V1));
         badProps.setActiveVersion(99); // 99 does not exist
         badProps.setHashingKey(HASH_KEY);

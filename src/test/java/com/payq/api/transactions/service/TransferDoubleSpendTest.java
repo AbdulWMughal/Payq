@@ -55,7 +55,7 @@ class TransferDoubleSpendTest {
     // --- INFRASTRUCTURE (Standard) ---
     @Container
     static final GenericContainer<?> postgres = new GenericContainer<>(DockerImageName.parse("postgres:15-alpine"))
-            .withEnv("POSTGRES_DB", "opayque_test")
+            .withEnv("POSTGRES_DB", "payq_test")
             .withEnv("POSTGRES_USER", "ci_user")
             .withEnv("POSTGRES_PASSWORD", "ci_password")
             .withExposedPorts(5432);
@@ -71,7 +71,7 @@ class TransferDoubleSpendTest {
     /// simultaneous execution of parallel attack threads.
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
-        registry.add("spring.datasource.url", () -> "jdbc:postgresql://" + postgres.getHost() + ":" + postgres.getFirstMappedPort() + "/opayque_test");
+        registry.add("spring.datasource.url", () -> "jdbc:postgresql://" + postgres.getHost() + ":" + postgres.getFirstMappedPort() + "/payq_test");
         registry.add("spring.datasource.username", () -> "ci_user");
         registry.add("spring.datasource.password", () -> "ci_password");
         registry.add("spring.data.redis.host", redis::getHost);

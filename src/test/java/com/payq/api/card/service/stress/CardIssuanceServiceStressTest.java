@@ -87,7 +87,7 @@ class CardIssuanceServiceStressTest {
     // =========================================================================
     @Container
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15-alpine")
-            .withDatabaseName("opayque_stress")
+            .withDatabaseName("payq_stress")
             .withUsername("stress")
             .withPassword("stress");
 
@@ -105,7 +105,7 @@ class CardIssuanceServiceStressTest {
    *
    * <ul>
    *   <li><b>spring.datasource.*</b> – JDBC URL, credentials and driver class for the PCI-DSS
-   *       compliant Postgres container. The database {@code opayque_stress} is isolated from other
+   *       compliant Postgres container. The database {@code payq_stress} is isolated from other
    *       test schemas to prevent PAN/token leakage.
    *   <li><b>spring.jpa.database-platform</b> – Explicitly locks Hibernate to {@code
    *       PostgreSQLDialect}, eliminating any H2 fallback that would mask production-grade SQL

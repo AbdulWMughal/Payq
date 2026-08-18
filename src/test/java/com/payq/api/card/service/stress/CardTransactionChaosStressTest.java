@@ -154,7 +154,7 @@ class CardTransactionChaosStressTest {
     @MockitoSpyBean private LedgerService ledgerService; // FIX: Need this to sabotage Step 7
 
     @Value("${payq.card.bin:171103}")
-    private String opayqueBin;
+    private String payqBin;
 
     private User chaosUser;
     private Account chaosWallet;
@@ -192,7 +192,7 @@ class CardTransactionChaosStressTest {
         userRepository.deleteAll();
 
         // 1. Setup User & Wallet (High Balance for Gridlock)
-        this.rawPan = opayqueBin + "6666666666";
+        this.rawPan = payqBin + "6666666666";
 
         chaosUser = userRepository.saveAndFlush(User.builder()
                 .email("chaos@payq.com")

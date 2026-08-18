@@ -1,6 +1,6 @@
 package com.payq.api.infrastructure.encryption;
 
-import com.payq.api.infrastructure.config.OpayqueSecurityProperties;
+import com.payq.api.infrastructure.config.PayqSecurityProperties;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -52,7 +52,7 @@ class AttributeEncryptorTest {
     private static final String HASH_KEY = "Blind_Index_Hashing_Key_For_Tests!";
 
 
-    private OpayqueSecurityProperties props; // Store this to modify it in tests
+    private PayqSecurityProperties props; // Store this to modify it in tests
 
     /**
      * Instantiates the encryptor with two key versions and a hashing key for blind indexing.
@@ -61,7 +61,7 @@ class AttributeEncryptorTest {
     @BeforeEach
     void setUp() throws Exception {
         // 1. Create Config POJO
-        props = new OpayqueSecurityProperties();
+        props = new PayqSecurityProperties();
         props.setActiveVersion(1);
         props.setHashingKey(HASH_KEY);
 
@@ -409,7 +409,7 @@ class AttributeEncryptorTest {
         @Test
         @DisplayName("Init: Should fail if Active Version is NULL")
         void init_MissingActiveVersion() {
-            OpayqueSecurityProperties badProps = new OpayqueSecurityProperties();
+            PayqSecurityProperties badProps = new PayqSecurityProperties();
             badProps.setKeys(Map.of(1, KEY_V1));
             badProps.setHashingKey(HASH_KEY);
             // activeVersion is null by default
@@ -455,7 +455,7 @@ class AttributeEncryptorTest {
         @DisplayName("Init: Should fail if Keys Map is NULL or Empty")
         void init_MissingKeys() {
             // Case 1: Null Keys
-            OpayqueSecurityProperties nullKeys = new OpayqueSecurityProperties();
+            PayqSecurityProperties nullKeys = new PayqSecurityProperties();
             nullKeys.setActiveVersion(1);
             nullKeys.setHashingKey(HASH_KEY);
             nullKeys.setKeys(null);
@@ -465,7 +465,7 @@ class AttributeEncryptorTest {
                     .hasMessageContaining("keys is empty or missing");
 
             // Case 2: Empty Keys
-            OpayqueSecurityProperties emptyKeys = new OpayqueSecurityProperties();
+            PayqSecurityProperties emptyKeys = new PayqSecurityProperties();
             emptyKeys.setActiveVersion(1);
             emptyKeys.setHashingKey(HASH_KEY);
             emptyKeys.setKeys(Collections.emptyMap());
@@ -482,7 +482,7 @@ class AttributeEncryptorTest {
         @Test
         @DisplayName("Init: Should fail if Hashing Key is NULL")
         void init_MissingHashingKey() {
-            OpayqueSecurityProperties noHash = new OpayqueSecurityProperties();
+            PayqSecurityProperties noHash = new PayqSecurityProperties();
             noHash.setActiveVersion(1);
             noHash.setKeys(Map.of(1, KEY_V1));
             // hashingKey is null
@@ -507,7 +507,7 @@ class AttributeEncryptorTest {
                         .thenThrow(new NoSuchAlgorithmException("Forced KDF Error"));
 
                 // Attempting to init will trigger deriveKey()
-                OpayqueSecurityProperties props = new OpayqueSecurityProperties();
+                PayqSecurityProperties props = new PayqSecurityProperties();
                 props.setActiveVersion(1);
                 props.setKeys(Map.of(1, KEY_V1));
                 props.setHashingKey(HASH_KEY);

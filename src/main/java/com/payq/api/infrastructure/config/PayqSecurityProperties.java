@@ -35,7 +35,7 @@ import java.util.Map;
 @Data
 @Configuration
 @ConfigurationProperties(prefix = "payq.security")
-public class OpayqueSecurityProperties {
+public class PayqSecurityProperties {
 
     /**
      * Versioned passphrase map for envelope encryption of cardholder data.

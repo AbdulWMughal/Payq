@@ -106,7 +106,7 @@ class StatementIntegrationTest {
 
     @Container
     static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17-alpine")
-            .withDatabaseName("opayque_test")
+            .withDatabaseName("payq_test")
             .withUsername("test_user")
             .withPassword("test_pass");
 

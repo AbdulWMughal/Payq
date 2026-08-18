@@ -227,7 +227,7 @@ class CardTransactionExhaustionStressTest {
     private RateLimiterService rateLimiterService;
 
     @Value("${payq.card.bin:171103}")
-    private String opayqueBin;
+    private String payqBin;
 
     private User stressUser;
     private Account stressWallet;
@@ -327,7 +327,7 @@ class CardTransactionExhaustionStressTest {
         for (int i = 0; i < BOTNET_SIZE; i++) {
             // Generate valid luhn-ish suffix (simplified for stress)
             String suffix = String.format("%010d", i);
-            String pan = opayqueBin + suffix;
+            String pan = payqBin + suffix;
             botnetPans.add(pan);
 
             batch.add(VirtualCard.builder()

@@ -10,7 +10,7 @@ spring:
       port: 6379
   # --- Database Layer Postgres ---
   datasource:
-    url: jdbc:postgresql://localhost:5433/${DB_NAME:opayque_db}
+    url: jdbc:postgresql://localhost:5433/${DB_NAME:payq_db}
     username: ${DB_USER:abdul} # Who might this be?
     password: ${DB_PASSWORD} # This uses the environment variable on my machine
   jpa:

@@ -209,7 +209,7 @@ The resulting ciphertext is a concatenated byte buffer, Base64-encoded for safe 
 
 Financial compliance mandates periodic cryptographic key rotation. Payq achieves zero-downtime rotation via the embedded **Version Byte**.
 
-* The `OpayqueSecurityProperties` injects a map of sequential `versionId`s to passphrases.
+* The `PayqSecurityProperties` injects a map of sequential `versionId`s to passphrases.
 * The `activeVersion` designates the key used for all *new* encryption operations.
 * During decryption, the engine reads the first byte of the payload to dynamically select the correct historical key from the `keyStore`, allowing a seamless cryptoperiod overlap without breaking active cards.
 
@@ -933,7 +933,7 @@ erDiagram
 
     accounts ||--o{ virtual_cards : "issues (1-to-many)"
 ```
-<p align="center"><em>Figure - <code>opayque_db</code> Entity Relationship (ER) Diagram (excluding Partition tables and Liquibase Tables)</em></p>
+<p align="center"><em>Figure - <code>payq_db</code> Entity Relationship (ER) Diagram (excluding Partition tables and Liquibase Tables)</em></p>
 
 > [!CAUTION]
 > **Why is the default USD in `currency` column of `ledger_entries` if Payq is strictly an IBAN-only API?**
@@ -965,7 +965,7 @@ Financial systems collapse when concurrent network threads attempt to mutate the
 
   https://github.com/user-attachments/assets/0f985275-8129-42a2-b555-b42366f79444
 
-  <p align="center"><em>Attachment - <code>opayque_db</code> Database Exlporer view in DataGrip IDE Sidebar</em></p>
+  <p align="center"><em>Attachment - <code>payq_db</code> Database Exlporer view in DataGrip IDE Sidebar</em></p>
   <br>
 
   <img width="1920" height="1080" alt="USERS table" src="https://github.com/user-attachments/assets/d6bc881f-5326-4ba5-8719-e016ff0c9958" />
@@ -990,10 +990,10 @@ Financial systems collapse when concurrent network threads attempt to mutate the
   
   <p align="center">
     
-  <img width="400" height="800" alt="opayque_db full ER" src="https://github.com/user-attachments/assets/8fab72e6-c1f8-4a72-a7b5-67314b796a96" />
+  <img width="400" height="800" alt="payq_db full ER" src="https://github.com/user-attachments/assets/8fab72e6-c1f8-4a72-a7b5-67314b796a96" />
   
   </p>
-  <p align="center"><em>Attachment - Complete Database Schema for <code>opayque_db</code> (including partition tables and liquibase tables)</em>
+  <p align="center"><em>Attachment - Complete Database Schema for <code>payq_db</code> (including partition tables and liquibase tables)</em>
 </details>
 
 ---
@@ -1042,7 +1042,7 @@ The database executes high-speed verifications against the `pan_fingerprint` col
 
 https://github.com/user-attachments/assets/2b5c8650-7905-42e5-9218-4536f8c8d4fc
 
-<p align="center"><em>Attachment - AES-GCM Encrypted <code>pan</code>, <code>cvv</code>, <code>expiry_date</code> and HMAC-SHA256 hashed <code>pan_fingerprint</code> stored in <code>virtual_cards</code> table of <code>opayque_db</code></em></p>
+<p align="center"><em>Attachment - AES-GCM Encrypted <code>pan</code>, <code>cvv</code>, <code>expiry_date</code> and HMAC-SHA256 hashed <code>pan_fingerprint</code> stored in <code>virtual_cards</code> table of <code>payq_db</code></em></p>
 
 ### Regex-Powered PII Masking (`PiiLoggingConverter`)
 
@@ -1207,10 +1207,10 @@ Rather than crashing the JVM or dropping the database cluster, the API safely qu
 
 ### End-to-End Resilience & Circuit Breakers
 
-External Forex APIs experience outages. The `OpayqueResilienceE2EJourneyTest` proves that the core engine survives them. The test configures WireMock to suddenly return an HTTP `503 Service Unavailable` for the `ExchangeRate-API`.
+External Forex APIs experience outages. The `PayqResilienceE2EJourneyTest` proves that the core engine survives them. The test configures WireMock to suddenly return an HTTP `503 Service Unavailable` for the `ExchangeRate-API`.
 
 ```java
-// Snippet: OpayqueResilienceE2EJourneyTest.java - The Outage
+// Snippet: PayqResilienceE2EJourneyTest.java - The Outage
 wireMockServer.stubFor(get(urlEqualTo("/" + MOCK_API_KEY + "/latest/EUR"))
         .willReturn(aResponse().withStatus(503)));
 
@@ -1740,7 +1740,7 @@ The `application.yaml` demands externalized configuration for database access, c
 *Linux / macOS (Bash/Zsh):*
 
 ```bash
-export DB_USERNAME="opayque_user"
+export DB_USERNAME="payq_user"
 export DB_PASSWORD="secure_postgres_password"
 export JWT_SECRET="your_256_bit_secure_jwt_secret_key"
 export ENCRYPTION_KEY_V1="your_aes_gcm_encryption_key_32_bytes"

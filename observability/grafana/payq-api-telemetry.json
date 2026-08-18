@@ -77,7 +77,7 @@
       "targets": [
         {
           "editorMode": "builder",
-          "expr": "opayque_auth_login_seconds_count",
+          "expr": "payq_auth_login_seconds_count",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -142,7 +142,7 @@
       "targets": [
         {
           "editorMode": "builder",
-          "expr": "opayque_auth_jwt_generate_seconds_count",
+          "expr": "payq_auth_jwt_generate_seconds_count",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -208,7 +208,7 @@
       "targets": [
         {
           "editorMode": "builder",
-          "expr": "opayque_ledger_calculate_balance_seconds_count",
+          "expr": "payq_ledger_calculate_balance_seconds_count",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -273,7 +273,7 @@
       "targets": [
         {
           "editorMode": "builder",
-          "expr": "opayque_exchange_api_latency_seconds_count",
+          "expr": "payq_exchange_api_latency_seconds_count",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -339,7 +339,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(rate(opayque_ledger_calculate_balance_seconds_sum[1m]))",
+          "expr": "sum(rate(payq_ledger_calculate_balance_seconds_sum[1m]))",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -597,7 +597,7 @@
       "targets": [
         {
           "editorMode": "builder",
-          "expr": "opayque_auth_blocklist_check_seconds_max",
+          "expr": "payq_auth_blocklist_check_seconds_max",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"

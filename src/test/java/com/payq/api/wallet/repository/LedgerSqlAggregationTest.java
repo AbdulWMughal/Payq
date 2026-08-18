@@ -3,7 +3,7 @@ package com.payq.api.wallet.repository;
 import com.payq.api.identity.entity.Role;
 import com.payq.api.identity.entity.User;
 import com.payq.api.identity.repository.UserRepository;
-import com.payq.api.infrastructure.config.OpayqueSecurityProperties;
+import com.payq.api.infrastructure.config.PayqSecurityProperties;
 import com.payq.api.infrastructure.encryption.AttributeEncryptor;
 import com.payq.api.wallet.entity.Account;
 import com.payq.api.wallet.entity.LedgerEntry;
@@ -44,7 +44,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ActiveProfiles("test")
 // FIX: Explicitly load the Encryption Infrastructure.
 // @DataJpaTest excludes these by default, but our Entities (VirtualCard) now depend on them.
-@Import({OpayqueSecurityProperties.class, AttributeEncryptor.class})
+@Import({PayqSecurityProperties.class, AttributeEncryptor.class})
 class LedgerSqlAggregationTest {
 
     @Autowired

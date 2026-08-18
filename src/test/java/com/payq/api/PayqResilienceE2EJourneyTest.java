@@ -67,7 +67,7 @@ import static org.hamcrest.Matchers.is;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @DisplayName("E2E Resilience Journey: Surviving an External API Outage")
-public class OpayqueResilienceE2EJourneyTest {
+public class PayqResilienceE2EJourneyTest {
 
     @LocalServerPort
     private int port;
@@ -161,7 +161,7 @@ public class OpayqueResilienceE2EJourneyTest {
      * and verify successful HTTP status codes (201 for creation, 200 for login
      * and deposit).</p>
      *
-     * @see OpayqueResilienceE2EJourneyTest
+     * @see PayqResilienceE2EJourneyTest
      */
     @Test
     @Order(1)
@@ -234,7 +234,7 @@ public class OpayqueResilienceE2EJourneyTest {
      * the happy‑path interaction with the third‑party API before any failure simulation
      * (e.g., circuit‑breaker activation) is introduced in subsequent steps.</p>
      *
-     * @see OpayqueResilienceE2EJourneyTest
+     * @see PayqResilienceE2EJourneyTest
      * @see CurrencyExchangeService
      */
     @Test
@@ -277,7 +277,7 @@ public class OpayqueResilienceE2EJourneyTest {
      * tests to confirm that circuit‑breaker and caching mechanisms respond appropriately
      * to external service outages.</p>
      *
-     * @see OpayqueResilienceE2EJourneyTest
+     * @see PayqResilienceE2EJourneyTest
      * @see CurrencyExchangeService
      * @see WireMockServer
      */
@@ -321,7 +321,7 @@ public class OpayqueResilienceE2EJourneyTest {
      * cache) and the resilience mechanisms (circuit breaker fallback) cooperate as
      * intended, thereby guaranteeing service continuity during external outages.</p>
      *
-     * @see OpayqueResilienceE2EJourneyTest
+     * @see PayqResilienceE2EJourneyTest
      * @see CurrencyExchangeService
      */
     @Test

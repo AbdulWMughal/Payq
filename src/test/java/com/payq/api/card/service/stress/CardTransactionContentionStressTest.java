@@ -142,7 +142,7 @@ class CardTransactionContentionStressTest {
     @MockitoSpyBean private RateLimiterService rateLimiterService;
 
     @Value("${payq.card.bin:171103}")
-    private String opayqueBin;
+    private String payqBin;
 
     private User stressUser;
     private Account stressWallet;
@@ -188,7 +188,7 @@ class CardTransactionContentionStressTest {
         userRepository.deleteAll();
 
         // 2. SETUP DATA
-        this.rawPan = opayqueBin + "9999999999";
+        this.rawPan = payqBin + "9999999999";
 
         stressUser = userRepository.saveAndFlush(User.builder()
                 .email("stress_contention@payq.com")

@@ -74,7 +74,7 @@ class StatementStressTest {
 
     @Container
     static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:17-alpine")
-            .withDatabaseName("opayque_stress")
+            .withDatabaseName("payq_stress")
             .withUsername("stress_user")
             .withPassword("stress_pass");
 

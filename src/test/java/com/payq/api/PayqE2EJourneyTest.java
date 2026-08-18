@@ -65,7 +65,7 @@ import static org.hamcrest.Matchers.*;
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-public class OpayqueE2EJourneyTest {
+public class PayqE2EJourneyTest {
 
     @LocalServerPort
     private int port;
@@ -87,7 +87,7 @@ public class OpayqueE2EJourneyTest {
 
     @Container
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15-alpine")
-            .withDatabaseName("opayque_test")
+            .withDatabaseName("payq_test")
             .withUsername("test")
             .withPassword("test");
 

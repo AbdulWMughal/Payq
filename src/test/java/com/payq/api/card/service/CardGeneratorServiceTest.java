@@ -3,8 +3,8 @@ package com.payq.api.card.service;
 import com.payq.api.card.model.CardSecrets;
 import com.payq.api.card.repository.VirtualCardRepository;
 import com.payq.api.card.util.LuhnAlgorithm;
-import com.payq.api.infrastructure.config.OpayqueCardProperties; // Import Added
-import com.payq.api.infrastructure.config.OpayqueSecurityProperties;
+import com.payq.api.infrastructure.config.PayqCardProperties; // Import Added
+import com.payq.api.infrastructure.config.PayqSecurityProperties;
 import com.payq.api.infrastructure.encryption.AttributeEncryptor;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -62,7 +62,7 @@ class CardGeneratorServiceTest {
         cardGeneratorService = createService(virtualCardRepository, BIN, EXPIRY_YEARS);
 
         // 2. MANUALLY INITIALIZE STATIC ENCRYPTOR
-        OpayqueSecurityProperties testProps = new OpayqueSecurityProperties();
+        PayqSecurityProperties testProps = new PayqSecurityProperties();
         testProps.setActiveVersion(1);
         testProps.setKeys(Map.of(1, "Test_Key_V1_For_Unit_Tests_Only_12345"));
         testProps.setHashingKey("Test_Hashing_Key_123");
@@ -89,7 +89,7 @@ class CardGeneratorServiceTest {
      * Eliminates duplication when asserting behaviour under varying BIN lengths or expiry windows.
      */
     private CardGeneratorService createService(VirtualCardRepository repo, String bin, int years) {
-        OpayqueCardProperties props = new OpayqueCardProperties();
+        PayqCardProperties props = new PayqCardProperties();
         props.setBinPrefix(bin);
         props.setExpiryYears(years);
         return new CardGeneratorService(repo, props);
@@ -232,7 +232,7 @@ class CardGeneratorServiceTest {
     }
 
     /**
-     * Asserts that injected {@link OpayqueCardProperties} correctly propagates BIN prefix
+     * Asserts that injected {@link PayqCardProperties} correctly propagates BIN prefix
      * into generated PANs, confirming Spring configuration binding.
      */
     @Test

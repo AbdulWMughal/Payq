@@ -3,7 +3,7 @@ package com.payq.api.card.service;
 import com.payq.api.card.model.CardSecrets;
 import com.payq.api.card.repository.VirtualCardRepository;
 import com.payq.api.card.util.LuhnAlgorithm;
-import com.payq.api.infrastructure.config.OpayqueCardProperties;
+import com.payq.api.infrastructure.config.PayqCardProperties;
 import com.payq.api.infrastructure.encryption.AttributeEncryptor;
 import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
@@ -31,7 +31,7 @@ import java.time.format.DateTimeFormatter;
  * <ul>
  *   <li>Enforces 16-digit PAN length with ISO/IEC 7812-1 Luhn check digit.
  *   <li>CVV entropy is 1000-fold, aligned with PSD2 RTS strong-customer-authentication (SCA).
- *   <li>Expiry windows are configurable via {@link OpayqueCardProperties} to support dynamic
+ *   <li>Expiry windows are configurable via {@link PayqCardProperties} to support dynamic
  *       risk-based expiration for disposable cards.
  * </ul>
  *
@@ -43,7 +43,7 @@ import java.time.format.DateTimeFormatter;
 public class CardGeneratorService {
 
     private final VirtualCardRepository virtualCardRepository;
-    private final OpayqueCardProperties cardProperties;
+    private final PayqCardProperties cardProperties;
     private final SecureRandom secureRandom = new SecureRandom();
 
     // Standard PAN length is 16. Luhn calculates the 16th digit.
@@ -61,7 +61,7 @@ public class CardGeneratorService {
      */
     public CardGeneratorService(
             VirtualCardRepository virtualCardRepository,
-            OpayqueCardProperties cardProperties) {
+            PayqCardProperties cardProperties) {
         this.virtualCardRepository = virtualCardRepository;
         this.cardProperties = cardProperties;
     }
@@ -144,7 +144,7 @@ public class CardGeneratorService {
 
     /**
      * Derives the card expiry date by adding the configured number of years (from
-     * {@link OpayqueCardProperties}) to the current system date, formatting the result
+     * {@link PayqCardProperties}) to the current system date, formatting the result
      * as {@code MM/yy}. The horizon is capped to comply with scheme rules (max 5 years)
      * and supports dynamic risk-based expiration for disposable virtual cards.
      *

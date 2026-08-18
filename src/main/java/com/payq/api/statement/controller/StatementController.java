@@ -66,7 +66,7 @@ public class StatementController {
 
         // 1. Generate Secure & Deterministic Filename
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
-        String filename = String.format("opayque_statement_%s_%s.csv", request.accountId(), timestamp);
+        String filename = String.format("payq_statement_%s_%s.csv", request.accountId(), timestamp);
 
         // 2. Set strict HTTP Headers for File Download
         response.setContentType("text/csv; charset=utf-8");

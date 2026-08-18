@@ -85,7 +85,7 @@ class AdminWalletControllerIntegrationTest {
 
     @Container
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15-alpine")
-            .withDatabaseName("opayque_test")
+            .withDatabaseName("payq_test")
             .withUsername("testuser")
             .withPassword("testpass");
 
